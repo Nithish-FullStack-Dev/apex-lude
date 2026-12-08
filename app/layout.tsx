@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "APEXLUBES — Engineered Automotive & Industrial Lubricants",
+  title: {
+    default: "Apex Lubricants | Engineered to Move",
+    template: "%s | Apex Lubricants",
+  },
   description:
-    "Apex Lubricants Factory LLC (UAE) — Precision-blended automotive, commercial, and industrial lubricants engineered for maximum protection and performance.",
+    "Explore automotive and industrial lubricants from Apex Lubricants Factory LLC in the UAE. Discover product ranges, applications, and ways to contact the team.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
