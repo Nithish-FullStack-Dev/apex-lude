@@ -1,4 +1,4 @@
-import type { ProductCategory } from '../data/apexData';
+import type { ProductCategory } from "../data/apexData";
 
 export interface CrankKinematics {
   pistonOffset: number;
@@ -15,6 +15,7 @@ export interface EngineStageInfo {
 export interface ContactInquiryInput {
   name: string;
   email: string;
+  phone?: string;
   company: string;
   category: string;
   message: string;
@@ -98,7 +99,7 @@ export function filterProductsByQuery(
       ...item.applications,
       ...item.viscosityGrades,
     ]
-      .join(' ')
+      .join(" ")
       .toLowerCase();
     return haystack.includes(q);
   });
@@ -115,13 +116,17 @@ export function validateContactInquiry(
   const errors: Partial<Record<keyof ContactInquiryInput, string>> = {};
 
   if (input.name.trim().length < 2) {
-    errors.name = 'Please enter your full name (at least 2 characters).';
+    errors.name = "Please enter your full name (at least 2 characters).";
   }
   if (!EMAIL_REGEX.test(input.email.trim())) {
-    errors.email = 'Please enter a valid business or personal email address.';
+    errors.email = "Please enter a valid business or personal email address.";
+  }
+  if (input.phone && !/^[+\d()\s-]{7,20}$/.test(input.phone.trim())) {
+    errors.phone = "Please enter a valid phone number.";
   }
   if (input.message.trim().length < 10) {
-    errors.message = 'Please describe your lubricant grade, volume, or application requirement (at least 10 characters).';
+    errors.message =
+      "Please describe your lubricant grade, volume, or application requirement (at least 10 characters).";
   }
 
   return {

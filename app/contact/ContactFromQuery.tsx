@@ -1,12 +1,11 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Contact } from "../components/experience/ApexExperience";
+import { ContactForm } from "../components/ContactForm";
 import { PRODUCT_CATEGORIES } from "../data/apexData";
 
 export function ContactFromQuery() {
-  const params = useSearchParams();
-  const requested = params.get("product");
-  const product = PRODUCT_CATEGORIES.find(item => item.title === requested)?.title ?? null;
-  return <Contact key={product ?? "default"} selected={product} />;
+  const requested = useSearchParams().get("product");
+  const selected = PRODUCT_CATEGORIES.find((p) => p.title === requested)?.title;
+  return <ContactForm key={selected ?? "general"} selected={selected} />;
 }

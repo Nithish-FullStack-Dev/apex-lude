@@ -42,12 +42,6 @@ export interface EngineBenefit {
   thermalZoneLabel: string;
 }
 
-export interface CertificationStandard {
-  code: string;
-  title: string;
-  scope: string;
-}
-
 export const APEX_CONTACT = {
   brandName: "APEXLUBES",
   legalName: "Apex Lubricants Factory LLC",
@@ -386,32 +380,5 @@ export const INDUSTRY_SECTORS: IndustrySector[] = [
     imageUrl: "/assets/images/industry_heavy_industrial_1795415832052.jpg",
     imageAlt:
       "High-torque planetary gear drive and heavy agricultural transmission assembly",
-  },
-];
-
-export const CERTIFICATIONS: CertificationStandard[] = [
-  {
-    code: "ISO 9001:2015",
-    title: "Quality Management System",
-    scope:
-      "Consistent automated blending tolerances and raw-to-finished batch traceability.",
-  },
-  {
-    code: "ISO 14001:2015",
-    title: "Environmental Management",
-    scope:
-      "Responsible manufacturing processes across our UAE blending operations.",
-  },
-  {
-    code: "ISO 45001:2018",
-    title: "Occupational Health & Safety",
-    scope:
-      "Controlled handling and plant safety protocols across blending and filling lines.",
-  },
-  {
-    code: "API · SAE · ASTM",
-    title: "Industry Formulation Standards",
-    scope:
-      "Lubricants formulated and laboratory-tested to align with international OEM & petroleum specifications.",
   },
 ];
