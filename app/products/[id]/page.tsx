@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -18,6 +19,10 @@ import {
   shell,
 } from "../../components/ui";
 
+type ProductPageProps = {
+  params: Promise<{ id: string }>;
+};
+
 export function generateStaticParams() {
   return PRODUCT_CATEGORIES.map((product) => ({
     id: product.id,
@@ -26,9 +31,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ id: string }>;
-}): Promise<Metadata> {
+}: ProductPageProps): Promise<Metadata> {
   const { id } = await params;
 
   const product = PRODUCT_CATEGORIES.find((item) => item.id === id);
@@ -39,16 +42,26 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function ProductDetailPage({ params }: ProductPageProps) {
+  return (
+    <main>
+      <Suspense fallback={<ProductDetailSkeleton />}>
+        <ProductDetailContent params={params} />
+      </Suspense>
+
+      <EnquiryBand title="Discuss this range with our team." />
+    </main>
+  );
+}
+
+async function ProductDetailContent({ params }: ProductPageProps) {
   const { id } = await params;
 
   const index = PRODUCT_CATEGORIES.findIndex((item) => item.id === id);
 
-  if (index < 0) notFound();
+  if (index < 0) {
+    notFound();
+  }
 
   const product = PRODUCT_CATEGORIES[index];
   const visual = PRODUCT_VISUALS[index];
@@ -59,11 +72,11 @@ export default async function ProductDetailPage({
   );
 
   return (
-    <main>
+    <>
       <section
         className={`${shell} grid gap-12 pt-36 pb-20 md:pt-44 md:pb-28 lg:grid-cols-2 lg:items-center lg:gap-16`}
       >
-        <div>
+        <div className="min-w-0">
           <Link
             href="/products"
             className="inline-flex items-center gap-2 text-button-large uppercase tracking-widest text-muted hover:text-primary"
@@ -108,46 +121,49 @@ export default async function ProductDetailPage({
       </section>
 
       <section className="bg-secondary py-20 md:py-28">
-        <div
-          className={`${shell} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}
-        >
-          <div>
-            <Label>Range information</Label>
+        <div className={shell}>
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div className="min-w-0">
+              <Label>Range information</Label>
 
-            <h2 className={`${heading} mt-6`}>
-              Purpose built for{" "}
-              <span className="text-primary">application.</span>
-            </h2>
-          </div>
-
-          <StaggerReveal className="grid gap-8 sm:grid-cols-2" stagger={0.13}>
-            <div data-reveal>
-              <FactList
-                title="Available grades / types"
-                items={product.viscosityGrades}
-              />
+              <h2 className={`${heading} mt-6`}>
+                Purpose built for{" "}
+                <span className="text-primary">application.</span>
+              </h2>
             </div>
 
-            <div data-reveal>
-              <FactList title="Applications" items={product.applications} />
-            </div>
-
-            <div data-reveal>
-              <FactList
-                title="Range specifications"
-                items={product.specifications}
-              />
-            </div>
-
-            <p
-              data-reveal
-              className="border-t border-line pt-6 text-description leading-7 text-muted"
+            <StaggerReveal
+              className="grid min-w-0 gap-8 sm:grid-cols-2"
+              stagger={0.13}
             >
-              This page describes a product family. Confirm the exact
-              formulation, approvals, technical data and packaging with the Apex
-              team before purchase or use.
-            </p>
-          </StaggerReveal>
+              <div data-reveal>
+                <FactList
+                  title="Available grades / types"
+                  items={product.viscosityGrades}
+                />
+              </div>
+
+              <div data-reveal>
+                <FactList title="Applications" items={product.applications} />
+              </div>
+
+              <div data-reveal>
+                <FactList
+                  title="Range specifications"
+                  items={product.specifications}
+                />
+              </div>
+
+              <p
+                data-reveal
+                className="border-t border-line pt-6 text-description leading-7 text-muted"
+              >
+                This page describes a product family. Confirm the exact
+                formulation, approvals, technical data and packaging with the
+                Apex team before purchase or use.
+              </p>
+            </StaggerReveal>
+          </div>
         </div>
       </section>
 
@@ -172,9 +188,7 @@ export default async function ProductDetailPage({
           </Link>
         ))}
       </section>
-
-      <EnquiryBand title="Discuss this range with our team." />
-    </main>
+    </>
   );
 }
 
@@ -195,6 +209,90 @@ function FactList({ title, items }: { title: string; items: string[] }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+function ProductDetailSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-label="Loading product details"
+      className="motion-safe:animate-pulse"
+    >
+      <section
+        className={`${shell} grid gap-12 pt-36 pb-20 md:pt-44 md:pb-28 lg:grid-cols-2 lg:items-center lg:gap-16`}
+      >
+        <div className="min-w-0">
+          <div className="h-5 w-32 rounded-sm bg-current opacity-10" />
+
+          <div className="mt-14 h-4 w-44 rounded-sm bg-primary/20" />
+
+          <div className="mt-7 space-y-4">
+            <div className="h-14 w-full rounded-sm bg-current opacity-10 md:h-20" />
+            <div className="h-14 w-3/4 rounded-sm bg-current opacity-10 md:h-20" />
+          </div>
+
+          <div className="mt-7 max-w-xl space-y-3">
+            <div className="h-4 w-full rounded-sm bg-current opacity-10" />
+            <div className="h-4 w-full rounded-sm bg-current opacity-10" />
+            <div className="h-4 w-4/5 rounded-sm bg-current opacity-10" />
+          </div>
+
+          <div className="mt-5 h-4 w-40 rounded-sm bg-primary/20" />
+
+          <div className="mt-9 h-14 w-60 max-w-full rounded-sm bg-primary/20" />
+        </div>
+
+        <div className="min-h-[360px] w-full bg-current opacity-10 sm:min-h-[500px] lg:min-h-[650px]" />
+      </section>
+
+      <section className="bg-secondary py-20 md:py-28">
+        <div className={shell}>
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div>
+              <div className="h-4 w-36 rounded-sm bg-primary/20" />
+
+              <div className="mt-6 space-y-4">
+                <div className="h-12 w-full rounded-sm bg-current opacity-10" />
+                <div className="h-12 w-3/4 rounded-sm bg-current opacity-10" />
+              </div>
+            </div>
+
+            <div className="grid gap-8 sm:grid-cols-2">
+              {Array.from({ length: 4 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="space-y-4 border-t border-line pt-6"
+                >
+                  <div className="h-4 w-3/4 rounded-sm bg-primary/20" />
+                  <div className="h-5 w-full rounded-sm bg-current opacity-10" />
+                  <div className="h-5 w-full rounded-sm bg-current opacity-10" />
+                  <div className="h-5 w-4/5 rounded-sm bg-current opacity-10" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${shell} ${section}`}>
+        <div className="h-4 w-32 rounded-sm bg-primary/20" />
+
+        <div className="mt-6 mb-12 h-12 w-72 max-w-full rounded-sm bg-current opacity-10" />
+
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div
+            key={index}
+            className="flex items-center gap-6 border-t border-line py-5"
+          >
+            <div className="h-5 w-8 rounded-sm bg-primary/20" />
+            <div className="h-8 w-1/2 rounded-sm bg-current opacity-10" />
+          </div>
+        ))}
+      </section>
+
+      <span className="sr-only">Loading product details...</span>
     </div>
   );
 }
