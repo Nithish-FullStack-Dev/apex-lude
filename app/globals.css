@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -8,8 +8,8 @@
   --brand-muted: #b6b9bc;
   --brand-line: #4a5056;
   --brand-panel: #30363d;
-  --heading-family: "Poppins", sans-serif;
-  --body-family: "Montserrat", sans-serif;
+  --heading-family: "Space Grotesk", sans-serif;
+  --body-family: "Manrope", sans-serif;
 }
 
 @theme inline {

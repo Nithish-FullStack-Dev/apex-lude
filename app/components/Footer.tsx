@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { APEX_CONTACT, PRODUCT_CATEGORIES } from "../data/apexData";
 import { shell } from "./ui";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -10,9 +11,14 @@ export function Footer() {
         className={`${shell} grid gap-12 md:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_1.4fr]`}
       >
         <div>
-          <p className="font-heading text-4xl font-bold tracking-tight text-primary">
-            APEX
-          </p>
+          <Image
+            src="/assets/images/logo.jpg"
+            alt="Apex Lubricants"
+            width={180}
+            height={60}
+            className="h-10 w-auto object-contain md:h-14"
+            priority
+          />
           <p className="mt-5 max-w-sm text-sm leading-7 text-muted">
             Automotive and industrial lubricant ranges from Apex Lubricants
             Factory LLC, UAE.

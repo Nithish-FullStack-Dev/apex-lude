@@ -61,38 +61,45 @@ export default function HomePage() {
             className="h-full w-full"
             priority
           />
+
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent" />
+
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         </div>
+
         <div
-          className={`${shell} flex min-h-[620px] flex-col justify-between md:min-h-[640px]`}
+          className={`${shell} flex min-h-[620px] min-w-0 flex-col justify-between md:min-h-[640px]`}
         >
           <MotionStage>
             <div data-reveal>
               <Label>Automotive / Industrial / Marine</Label>
             </div>
-            <h1 className="mt-9 max-w-5xl font-heading text-[clamp(3rem,8.6vw,9.5rem)] leading-[1.02] font-semibold tracking-[-0.075em]">
+
+            <h1 className="mt-9 w-full max-w-6xl overflow-visible font-heading text-[clamp(2.5rem,8vw,9.5rem)] leading-[1.1] font-semibold tracking-[-0.055em]">
               <TextReveal
                 text="Made to"
                 mode="line"
                 immediate
-                className="block"
+                className="block overflow-visible"
               />
+
               <TextReveal
                 text="move what"
                 mode="line"
                 immediate
                 delay={0.12}
-                className="block text-primary"
+                className="block overflow-visible text-primary"
               />
+
               <TextReveal
                 text="matters."
                 mode="line"
                 immediate
                 delay={0.24}
-                className="block"
+                className="block overflow-visible"
               />
             </h1>
+
             <p
               data-reveal
               className="mt-8 max-w-md text-sm leading-8 text-muted md:text-base"
@@ -101,15 +108,19 @@ export default function HomePage() {
               Explore by application and talk to our UAE team about your
               specific requirement.
             </p>
+
             <div data-reveal className="mt-8 flex flex-wrap gap-3">
               <Action href="/products">Explore products</Action>
+
               <Action href="/contact" outline>
                 Make an enquiry
               </Action>
             </div>
           </MotionStage>
-          <div className="mt-16 flex items-end justify-between border-t border-line pt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+
+          <div className="mt-16 flex items-end justify-between gap-4 border-t border-line pt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
             <span>Engineered for the work ahead</span>
+
             <Link
               href="#about"
               className="flex items-center gap-2 text-primary motion-safe:animate-pulse"

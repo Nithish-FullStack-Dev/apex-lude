@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import gsap from "gsap";
 import { PRODUCT_CATEGORIES } from "../data/apexData";
+import Image from "next/image";
 
 const links = [
   { href: "/", label: "Home" },
@@ -99,15 +100,16 @@ export function SiteHeader() {
           <Link
             href="/"
             aria-label="Apex Lubricants home"
-            className="flex shrink-0 items-center gap-2 font-heading text-xl leading-none font-extrabold tracking-tight"
+            className="flex shrink-0 items-center"
           >
-            <span className="text-3xl italic text-primary">A</span>
-            <span>
-              APEX
-              <span className="block pt-1 font-body text-[7px] font-bold tracking-[0.34em]">
-                LUBRICANTS
-              </span>
-            </span>
+            <Image
+              src="/assets/images/logo.jpg"
+              alt="Apex Lubricants"
+              width={180}
+              height={60}
+              className="h-10 w-auto object-contain md:h-14"
+              priority
+            />
           </Link>
           <nav
             aria-label="Primary"

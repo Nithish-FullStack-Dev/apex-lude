@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
@@ -121,15 +121,23 @@ export function TextReveal({
   immediate?: boolean;
 } & Timing) {
   const ref = useRef<HTMLSpanElement>(null);
+
   useEffect(() => {
     const root = ref.current;
+
     if (!root || !motionAllowed()) return;
+
     const targets = root.querySelectorAll<HTMLElement>("[data-word]");
+
     if (!targets.length) return;
+
     const context = gsap.context(() => {
       gsap.fromTo(
         targets,
-        { yPercent: 112, opacity: 0 },
+        {
+          yPercent: 112,
+          opacity: 0,
+        },
         {
           yPercent: 0,
           opacity: 1,
@@ -138,26 +146,52 @@ export function TextReveal({
           stagger: mode === "words" ? 0.055 : 0,
           ease,
           clearProps: "transform,opacity",
+
+          onComplete: () => {
+            root
+              .querySelectorAll<HTMLElement>("[data-mask]")
+              .forEach((mask) => {
+                mask.style.overflow = "visible";
+              });
+          },
+
           ...(immediate
             ? {}
-            : { scrollTrigger: { trigger: root, start, once: true } }),
+            : {
+                scrollTrigger: {
+                  trigger: root,
+                  start,
+                  once: true,
+                },
+              }),
         },
       );
     }, root);
-    return () => context.revert();
+
+    return () => {
+      context.revert();
+
+      root.querySelectorAll<HTMLElement>("[data-mask]").forEach((mask) => {
+        mask.style.removeProperty("overflow");
+      });
+    };
   }, [text, mode, immediate, duration, delay, ease, start]);
+
   const pieces = mode === "words" ? text.split(/\s+/) : [text];
+
   return (
     <span ref={ref} className={className}>
       <span className="sr-only">{text}</span>
+
       {pieces
         .map((piece, index) => (
           <span
             aria-hidden="true"
+            data-mask
             key={`${piece}-${index}`}
-            className="inline-block overflow-hidden py-[0.16em] -my-[0.16em] align-bottom"
+            className="inline-block max-w-full overflow-hidden px-[0.08em] py-[0.22em] -mx-[0.08em] -my-[0.22em] align-bottom motion-reduce:overflow-visible"
           >
-            <span data-word className="inline-block">
+            <span data-word className="inline-block max-w-full">
               {piece}
             </span>
           </span>
@@ -459,34 +493,72 @@ export function RevealText({
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+
   const ref = useRef<HTMLDivElement>(null);
   const leaving = useRef(false);
+  const previousPathname = useRef(pathname);
+
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => {
-    leaving.current = false;
-    if (resetTimer.current) clearTimeout(resetTimer.current);
+
+  // Handle page entrance and scroll reset
+  useLayoutEffect(() => {
     const root = ref.current;
+
     if (!root) return;
+
+    leaving.current = false;
+
+    if (resetTimer.current) {
+      clearTimeout(resetTimer.current);
+      resetTimer.current = null;
+    }
+
+    const pageChanged = previousPathname.current !== pathname;
+
+    previousPathname.current = pathname;
+
+    // Reset scroll before the browser paints the new page
+    if (pageChanged && !window.location.hash) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant",
+      });
+    }
+
     const context = gsap.context(() => {
-      if (motionAllowed())
-        gsap.fromTo(
-          root,
-          { opacity: 0.86 },
-          {
-            opacity: 1,
-            duration: 0.7,
-            ease: "power3.out",
-            clearProps: "opacity",
-            overwrite: "auto",
-          },
-        );
+      if (!motionAllowed()) {
+        gsap.set(root, { opacity: 1 });
+        return;
+      }
+
+      gsap.fromTo(
+        root,
+        {
+          opacity: 0.86,
+        },
+        {
+          opacity: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          clearProps: "opacity",
+          overwrite: "auto",
+        },
+      );
     }, root);
-    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    // Refresh GSAP after the scroll position is corrected
+    const frame = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
     return () => {
       cancelAnimationFrame(frame);
       context.revert();
     };
   }, [pathname]);
+
+  // Handle page exit animation
   useEffect(() => {
     const handle = (event: MouseEvent) => {
       if (
@@ -496,28 +568,55 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         event.ctrlKey ||
         event.shiftKey ||
         event.altKey
-      )
+      ) {
         return;
+      }
+
       const link =
         event.target instanceof Element
           ? event.target.closest<HTMLAnchorElement>("a[href]")
           : null;
-      if (!link || link.target || link.hasAttribute("download")) return;
-      const url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || url.pathname === location.pathname)
+
+      if (!link || link.target || link.hasAttribute("download")) {
         return;
-      if (!motionAllowed() || !ref.current) return;
+      }
+
+      const url = new URL(link.href, window.location.href);
+
+      // Ignore external links
+      if (url.origin !== window.location.origin) {
+        return;
+      }
+
+      // Preserve same-page navigation and anchor links
+      if (url.pathname === window.location.pathname || url.hash) {
+        return;
+      }
+
+      if (!motionAllowed() || !ref.current) {
+        return;
+      }
+
       event.preventDefault();
-      event.stopPropagation();
+
       if (leaving.current) return;
+
       leaving.current = true;
+
       gsap.to(ref.current, {
         opacity: 0.82,
         duration: 0.22,
-        overwrite: "auto",
         ease: "power2.inOut",
-        onComplete: () => router.push(url.pathname + url.search + url.hash),
+        overwrite: "auto",
+
+        onComplete: () => {
+          router.push(url.pathname + url.search, {
+            scroll: false,
+          });
+        },
       });
+
+      // Safety fallback if navigation fails
       resetTimer.current = setTimeout(() => {
         if (leaving.current && ref.current) {
           gsap.to(ref.current, {
@@ -526,16 +625,26 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
             overwrite: "auto",
             clearProps: "opacity",
           });
+
           leaving.current = false;
         }
       }, 6000);
     };
+
     document.addEventListener("click", handle, true);
+
     return () => {
       document.removeEventListener("click", handle, true);
-      if (resetTimer.current) clearTimeout(resetTimer.current);
-      if (ref.current) gsap.killTweensOf(ref.current);
+
+      if (resetTimer.current) {
+        clearTimeout(resetTimer.current);
+      }
+
+      if (ref.current) {
+        gsap.killTweensOf(ref.current);
+      }
     };
   }, [router]);
+
   return <div ref={ref}>{children}</div>;
 }
