@@ -190,7 +190,7 @@ export function EnquiryBand({
         <Link
           data-reveal
           href="/contact"
-          className="inline-flex min-h-12 items-center gap-8 border border-primary px-5 py-3 text-button-large font-bold uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-background"
+          className="inline-flex w-fit justify-self-start min-h-10 items-center gap-4 border border-primary px-4 py-2 text-button font-bold uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-background md:min-h-12 md:gap-8 md:px-5 md:py-3 md:text-button-large"
         >
           Make an enquiry
           <ArrowUpRight size={18} />
