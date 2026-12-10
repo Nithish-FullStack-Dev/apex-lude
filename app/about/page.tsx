@@ -41,13 +41,13 @@ export default function AboutPage() {
           <h2 className={`${heading} mt-6`}>
             One range. <span className="text-primary">Many demands.</span>
           </h2>
-          <p className="mt-7 text-sm leading-8 text-muted">
+          <p className="mt-7 text-description leading-8 text-muted">
             The existing portfolio spans {PRODUCT_CATEGORIES.length} product
             families: engine oils, gear and transmission fluids, hydraulic oils,
             industrial lubricants, greases, coolants and brake fluids. Product
             selection starts with the equipment and the operating conditions.
           </p>
-          <p className="mt-5 text-sm leading-8 text-muted">
+          <p className="mt-5 text-description leading-8 text-muted">
             Our Dubai office and Ajman factory give customers, distributors and
             businesses direct routes for product and supply discussions.
           </p>
@@ -64,16 +64,18 @@ export default function AboutPage() {
           </h2>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             <div className="border-t border-primary pt-6">
-              <span className="text-xs text-primary">01 / OFFICE</span>
-              <h3 className="mt-8 font-heading text-4xl">Dubai</h3>
-              <p className="mt-5 max-w-md text-sm leading-7 text-muted">
+              <span className="text-label-small text-primary">01 / OFFICE</span>
+              <h3 className="mt-8 font-heading text-heading-h3-large">Dubai</h3>
+              <p className="mt-5 max-w-md text-description leading-7 text-muted">
                 {APEX_CONTACT.dubaiOffice}
               </p>
             </div>
             <div className="border-t border-primary pt-6">
-              <span className="text-xs text-primary">02 / FACTORY</span>
-              <h3 className="mt-8 font-heading text-4xl">Ajman</h3>
-              <p className="mt-5 max-w-md text-sm leading-7 text-muted">
+              <span className="text-label-small text-primary">
+                02 / FACTORY
+              </span>
+              <h3 className="mt-8 font-heading text-heading-h3-large">Ajman</h3>
+              <p className="mt-5 max-w-md text-description leading-7 text-muted">
                 {APEX_CONTACT.ajmanFactory}
               </p>
             </div>

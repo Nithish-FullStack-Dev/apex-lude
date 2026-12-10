@@ -89,7 +89,7 @@ export default function PartnersPage() {
               <p
                 className="
                   mt-6 max-w-xl
-                  text-sm leading-7 text-muted
+                  text-description leading-7 text-muted
                   sm:text-[15px] sm:leading-8
                 "
               >
@@ -102,7 +102,7 @@ export default function PartnersPage() {
               <div
                 className="
                   mt-8 border-t border-line pt-6
-                  text-sm leading-7 text-muted
+                  text-description leading-7 text-muted
                   sm:mt-10 sm:text-[15px]
                 "
               >

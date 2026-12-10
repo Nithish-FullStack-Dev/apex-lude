@@ -19,13 +19,13 @@ export function Footer() {
             className="h-10 w-auto object-contain md:h-14"
             priority
           />
-          <p className="mt-5 max-w-sm text-sm leading-7 text-muted">
+          <p className="mt-5 max-w-sm text-description leading-7 text-muted">
             Automotive and industrial lubricant ranges from Apex Lubricants
             Factory LLC, UAE.
           </p>
           <a
             href={`mailto:${APEX_CONTACT.email}`}
-            className="group mt-6 inline-flex items-center gap-2 border-b border-primary pb-2 text-sm text-primary"
+            className="group mt-6 inline-flex items-center gap-2 border-b border-primary pb-2 text-description text-primary"
           >
             {APEX_CONTACT.email}
             <ArrowUpRight
@@ -35,12 +35,12 @@ export function Footer() {
           </a>
         </div>
         <div>
-          <h2 className="mb-5 text-[11px] font-bold uppercase tracking-widest text-primary">
+          <h2 className="mb-5 text-label-footer font-bold uppercase tracking-widest text-primary">
             Navigate
           </h2>
           <nav
             aria-label="Footer navigation"
-            className="grid gap-3 text-xs text-muted"
+            className="grid gap-3 text-footer-link text-muted"
           >
             {[
               ["About", "/about"],
@@ -61,12 +61,12 @@ export function Footer() {
           </nav>
         </div>
         <div>
-          <h2 className="mb-5 text-[11px] font-bold uppercase tracking-widest text-primary">
+          <h2 className="mb-5 text-label-footer font-bold uppercase tracking-widest text-primary">
             Product ranges
           </h2>
           <nav
             aria-label="Product ranges"
-            className="grid gap-3 text-xs text-muted"
+            className="grid gap-3 text-footer-link text-muted"
           >
             {PRODUCT_CATEGORIES.map((p) => (
               <Link
@@ -80,35 +80,35 @@ export function Footer() {
           </nav>
         </div>
         <div>
-          <h2 className="mb-5 text-[11px] font-bold uppercase tracking-widest text-primary">
+          <h2 className="mb-5 text-label-footer font-bold uppercase tracking-widest text-primary">
             Get in touch
           </h2>
-          <p className="text-xs leading-6 text-muted">
+          <p className="text-description leading-7 text-muted">
             Dubai office
             <br />
             {APEX_CONTACT.dubaiOffice}
           </p>
-          <p className="mt-5 text-xs leading-6 text-muted">
+          <p className="mt-5 text-description leading-7 text-muted">
             Ajman factory
             <br />
             {APEX_CONTACT.ajmanFactory}
           </p>
           <a
             href={`tel:${APEX_CONTACT.phone}`}
-            className="mt-5 block text-sm text-primary"
+            className="mt-5 block text-description text-primary"
           >
             {APEX_CONTACT.phone}
           </a>
           <a
             href={`https://wa.me/${APEX_CONTACT.whatsapp.replace(/\D/g, "")}`}
-            className="mt-2 block text-xs text-muted hover:text-primary"
+            className="mt-2 block text-footer-link text-muted hover:text-primary"
           >
             WhatsApp {APEX_CONTACT.whatsapp}
           </a>
         </div>
       </div>
       <div
-        className={`${shell} mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-[10px] uppercase tracking-widest text-muted`}
+        className={`${shell} mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-caption uppercase tracking-widest text-muted`}
       >
         <span>© 2026 {APEX_CONTACT.legalName}</span>
         <Link href="#top" className="hover:text-primary">

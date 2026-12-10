@@ -9,13 +9,17 @@ import {
 
 export const shell =
   "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-14 2xl:px-20";
+
 export const section = "py-20 md:py-28 xl:py-36";
+
 export const eyebrow =
-  "text-[11px] font-bold uppercase tracking-[0.22em] text-primary";
+  "text-label font-bold uppercase tracking-[0.22em] text-primary";
+
 export const heading =
-  "font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-5xl lg:text-7xl";
+  "font-heading text-heading-h2 font-semibold leading-[1.08] tracking-[-0.055em]";
+
 export const button =
-  "group inline-flex min-h-12 items-center justify-between gap-8 border border-primary bg-primary px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-background transition-colors duration-300 hover:bg-transparent hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+  "group inline-flex min-h-12 items-center justify-between gap-8 border border-primary bg-primary px-5 py-3 text-button font-bold uppercase tracking-[0.14em] text-background transition-colors duration-300 hover:bg-transparent hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
 export function Action({
   href,
@@ -30,9 +34,14 @@ export function Action({
     <HoverAnimation>
       <Link
         href={href}
-        className={`${button} ${outline ? "bg-transparent text-primary hover:bg-primary hover:text-background" : ""}`}
+        className={`${button} ${
+          outline
+            ? "bg-transparent text-primary hover:bg-primary hover:text-background"
+            : ""
+        }`}
       >
         {children}
+
         <ArrowUpRight
           size={17}
           className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -76,15 +85,19 @@ export function PageHero({
             immediate
             className="h-full w-full"
           />
+
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-background/20" />
         </div>
       )}
+
       <ScrollReveal className={shell} stagger={0.18}>
         <div data-reveal>
           <Label>{label}</Label>
         </div>
-        <h1 className="mt-8 max-w-5xl font-heading text-[clamp(2.75rem,9vw,10rem)] leading-[1.04] font-semibold tracking-[-0.075em]">
+
+        <h1 className="mt-8 max-w-5xl font-heading text-heading-h1-page leading-[1.04] font-semibold tracking-[-0.075em]">
           <TextReveal text={title} immediate className="block" />
+
           {accent && (
             <TextReveal
               text={accent}
@@ -94,17 +107,20 @@ export function PageHero({
             />
           )}
         </h1>
+
         <p
           data-reveal
-          className="mt-8 max-w-xl text-sm leading-8 text-muted md:text-base"
+          className="mt-8 max-w-xl text-description leading-8 text-muted"
         >
           {description}
         </p>
       </ScrollReveal>
+
       <div
-        className={`${shell} mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line/70 pt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-muted`}
+        className={`${shell} mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line/70 pt-5 text-label-compact font-bold uppercase tracking-[0.2em] text-muted`}
       >
         <span>UAE / Automotive / Industrial</span>
+
         <span className="text-primary">Explore below ↓</span>
       </div>
     </section>
@@ -144,36 +160,40 @@ export function EnquiryBand({
   text?: string;
 }) {
   return (
-    <section className="bg-background py-16  md:py-20">
+    <section className="bg-background py-16 md:py-20">
       <ScrollReveal
         className={`${shell} grid gap-8 md:grid-cols-[1fr_auto] md:items-end`}
       >
         <div>
           <p
             data-reveal
-            className="text-[11px] font-bold uppercase tracking-[0.2em] text-foreground"
+            className="text-label font-bold uppercase tracking-[0.2em] text-foreground"
           >
             Start a conversation
           </p>
+
           <h2
             data-reveal
-            className="mt-5 max-w-3xl font-heading text-4xl font-semibold tracking-[-0.055em] md:text-6xl text-primary"
+            className="mt-5 max-w-3xl font-heading text-heading-h2-banner font-semibold tracking-[-0.055em] text-primary"
           >
             {title}
           </h2>
+
           <p
             data-reveal
-            className="mt-5 max-w-xl text-sm leading-7 text-foreground"
+            className="mt-5 max-w-xl text-description leading-7 text-foreground"
           >
             {text}
           </p>
         </div>
+
         <Link
           data-reveal
           href="/contact"
-          className="inline-flex min-h-12 text-primary items-center gap-8 border border-primary px-5 py-3 text-xs font-bold uppercase tracking-widest transition-colors hover:bg-primary hover:text-background"
+          className="inline-flex min-h-12 items-center gap-8 border border-primary px-5 py-3 text-button-large font-bold uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-background"
         >
-          Make an enquiry <ArrowUpRight size={18} />
+          Make an enquiry
+          <ArrowUpRight size={18} />
         </Link>
       </ScrollReveal>
     </section>

@@ -20,42 +20,70 @@ export default function ContactPage() {
         accent="moving."
         description="Tell us about your application, product grade or business requirement. Your email application will prepare a message to our team."
       />
-      <section
-        className={`${shell} ${section} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}
-      >
-        <div>
-          <Label>Direct contact</Label>
-          <h2 className="mt-7 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-            Start a conversation.
-          </h2>
-          <a
-            href={`mailto:${APEX_CONTACT.email}`}
-            className="mt-8 block text-sm text-primary hover:underline"
-          >
-            {APEX_CONTACT.email}
-          </a>
-          <a
-            href={`tel:${APEX_CONTACT.phone}`}
-            className="mt-4 block text-sm text-primary hover:underline"
-          >
-            {APEX_CONTACT.phone}
-          </a>
-          <a
-            href={`https://wa.me/${APEX_CONTACT.whatsapp.replace(/\D/g, "")}`}
-            className="mt-4 block text-sm text-primary hover:underline"
-          >
-            WhatsApp {APEX_CONTACT.whatsapp}
-          </a>
-          <p className="mt-10 max-w-md text-xs leading-6 text-muted">
-            Dubai office: {APEX_CONTACT.dubaiOffice}
-          </p>
-          <p className="mt-5 max-w-md text-xs leading-6 text-muted">
-            Ajman factory: {APEX_CONTACT.ajmanFactory}
-          </p>
+
+      <section className={`${shell} ${section}`}>
+        <div className="grid w-full grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24">
+          <div className="w-full min-w-0">
+            <Label>Direct contact</Label>
+
+            <h2 className="mt-7 font-heading text-heading-h2-compact font-semibold leading-tight tracking-tight">
+              Start a conversation.
+            </h2>
+
+            <div className="mt-8 flex flex-col items-start gap-4">
+              <a
+                href={`mailto:${APEX_CONTACT.email}`}
+                className="break-all text-description text-primary transition-colors duration-300 hover:underline"
+              >
+                {APEX_CONTACT.email}
+              </a>
+
+              <a
+                href={`tel:${APEX_CONTACT.phone}`}
+                className="text-description text-primary transition-colors duration-300 hover:underline"
+              >
+                {APEX_CONTACT.phone}
+              </a>
+
+              <a
+                href={`https://wa.me/${APEX_CONTACT.whatsapp.replace(/\D/g, "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-description text-primary transition-colors duration-300 hover:underline"
+              >
+                WhatsApp {APEX_CONTACT.whatsapp}
+              </a>
+            </div>
+
+            <div className="mt-10 flex max-w-xl flex-col gap-8">
+              <div>
+                <h3 className="mb-3 font-heading text-description font-semibold">
+                  Dubai Office
+                </h3>
+
+                <p className="text-description leading-relaxed text-muted">
+                  {APEX_CONTACT.dubaiOffice}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="mb-3 font-heading text-description font-semibold">
+                  Ajman Factory
+                </h3>
+
+                <p className="text-description leading-relaxed text-muted">
+                  {APEX_CONTACT.ajmanFactory}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="w-full min-w-0 self-start [&>*]:w-full [&>*]:max-w-none">
+            <Suspense fallback={<ContactForm />}>
+              <ContactFromQuery />
+            </Suspense>
+          </div>
         </div>
-        <Suspense fallback={<ContactForm />}>
-          <ContactFromQuery />
-        </Suspense>
       </section>
     </main>
   );

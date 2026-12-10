@@ -10,6 +10,127 @@
   --brand-panel: #30363d;
   --heading-family: "Space Grotesk", sans-serif;
   --body-family: "Manrope", sans-serif;
+  --font-size-description-mobile: 16px;
+  --font-size-description-desktop: 18px;
+  --font-size-h1-mobile: clamp(2.5rem, 8vw, 9.5rem);
+  --font-size-h1-desktop: clamp(2.5rem, 8vw, 9.5rem);
+  --font-size-h1-page-mobile: clamp(2.75rem, 9vw, 10rem);
+  --font-size-h1-page-desktop: clamp(2.75rem, 9vw, 10rem);
+  --font-size-h1-product-mobile: clamp(3.2rem, 6vw, 7rem);
+  --font-size-h1-product-desktop: clamp(3.2rem, 6vw, 7rem);
+  --font-size-h2-mobile: 2.25rem;
+  --font-size-h2-tablet: 3rem;
+  --font-size-h2-desktop: 4.5rem;
+  --font-size-h2-compact-mobile: 2.25rem;
+  --font-size-h2-compact-desktop: 3rem;
+  --font-size-h2-banner-mobile: 2.25rem;
+  --font-size-h2-banner-desktop: 3.75rem;
+  --font-size-h3-mobile: 1.5rem;
+  --font-size-h3-desktop: 1.5rem;
+  --font-size-h3-display-mobile: 2.25rem;
+  --font-size-h3-display-desktop: 3rem;
+  --font-size-h3-large-mobile: 2.25rem;
+  --font-size-h3-large-desktop: 2.25rem;
+  --font-size-h4-mobile: 1.25rem;
+  --font-size-h4-desktop: 1.25rem;
+  --font-size-subheading-mobile: 1.125rem;
+  --font-size-subheading-desktop: 1.25rem;
+  --font-size-subheading-large-mobile: 1.5rem;
+  --font-size-subheading-large-desktop: 1.875rem;
+  --font-size-subheading-related-mobile: 1.25rem;
+  --font-size-subheading-related-desktop: 1.875rem;
+  --font-size-nav-mobile: 12px;
+  --font-size-nav-desktop: 12px;
+  --font-size-nav-menu-mobile: 1.875rem;
+  --font-size-nav-menu-desktop: 3rem;
+  --font-size-button-mobile: 11px;
+  --font-size-button-desktop: 11px;
+  --font-size-button-compact-mobile: 10px;
+  --font-size-button-compact-desktop: 10px;
+  --font-size-button-large-mobile: 12px;
+  --font-size-button-large-desktop: 12px;
+  --font-size-label-mobile: 11px;
+  --font-size-label-desktop: 11px;
+  --font-size-label-compact-mobile: 10px;
+  --font-size-label-compact-desktop: 10px;
+  --font-size-label-small-mobile: 12px;
+  --font-size-label-small-desktop: 12px;
+  --font-size-label-footer-mobile: 14px;
+  --font-size-label-footer-desktop: 15px;
+  --font-size-footer-link-mobile: 14px;
+  --font-size-footer-link-desktop: 16px;
+  --font-size-caption-mobile: 10px;
+  --font-size-caption-desktop: 12px;
+  --font-size-stat-mobile: clamp(5rem, 12vw, 12rem);
+  --font-size-stat-desktop: clamp(5rem, 12vw, 12rem);
+  --font-size-description: var(--font-size-description-mobile);
+  --font-size-h1: var(--font-size-h1-mobile);
+  --font-size-h1-page: var(--font-size-h1-page-mobile);
+  --font-size-h1-product: var(--font-size-h1-product-mobile);
+  --font-size-h2: var(--font-size-h2-mobile);
+  --font-size-h2-compact: var(--font-size-h2-compact-mobile);
+  --font-size-h2-banner: var(--font-size-h2-banner-mobile);
+  --font-size-h3: var(--font-size-h3-mobile);
+  --font-size-h3-display: var(--font-size-h3-display-mobile);
+  --font-size-h3-large: var(--font-size-h3-large-mobile);
+  --font-size-h4: var(--font-size-h4-mobile);
+  --font-size-subheading: var(--font-size-subheading-mobile);
+  --font-size-subheading-large: var(--font-size-subheading-large-mobile);
+  --font-size-subheading-related: var(--font-size-subheading-related-mobile);
+  --font-size-nav: var(--font-size-nav-mobile);
+  --font-size-nav-menu: var(--font-size-nav-menu-mobile);
+  --font-size-button: var(--font-size-button-mobile);
+  --font-size-button-compact: var(--font-size-button-compact-mobile);
+  --font-size-button-large: var(--font-size-button-large-mobile);
+  --font-size-label: var(--font-size-label-mobile);
+  --font-size-label-compact: var(--font-size-label-compact-mobile);
+  --font-size-label-small: var(--font-size-label-small-mobile);
+  --font-size-label-footer: var(--font-size-label-footer-mobile);
+  --font-size-footer-link: var(--font-size-footer-link-mobile);
+  --font-size-caption: var(--font-size-caption-mobile);
+  --font-size-stat: var(--font-size-stat-mobile);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --font-size-h2: var(--font-size-h2-tablet);
+    --font-size-h2-compact: var(--font-size-h2-compact-desktop);
+    --font-size-h3-display: var(--font-size-h3-display-desktop);
+    --font-size-subheading: var(--font-size-subheading-desktop);
+    --font-size-subheading-large: var(--font-size-subheading-large-desktop);
+    --font-size-subheading-related: var(--font-size-subheading-related-desktop);
+    --font-size-nav-menu: var(--font-size-nav-menu-desktop);
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --font-size-description: var(--font-size-description-desktop);
+    --font-size-h2-banner: var(--font-size-h2-banner-desktop);
+    --font-size-h3: var(--font-size-h3-desktop);
+    --font-size-h3-large: var(--font-size-h3-large-desktop);
+    --font-size-h4: var(--font-size-h4-desktop);
+    --font-size-nav: var(--font-size-nav-desktop);
+    --font-size-button: var(--font-size-button-desktop);
+    --font-size-button-compact: var(--font-size-button-compact-desktop);
+    --font-size-button-large: var(--font-size-button-large-desktop);
+    --font-size-label: var(--font-size-label-desktop);
+    --font-size-label-compact: var(--font-size-label-compact-desktop);
+    --font-size-label-small: var(--font-size-label-small-desktop);
+    --font-size-label-footer: var(--font-size-label-footer-desktop);
+    --font-size-footer-link: var(--font-size-footer-link-desktop);
+    --font-size-caption: var(--font-size-caption-desktop);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --font-size-h1: var(--font-size-h1-desktop);
+    --font-size-h1-page: var(--font-size-h1-page-desktop);
+    --font-size-h1-product: var(--font-size-h1-product-desktop);
+    --font-size-h2: var(--font-size-h2-desktop);
+    --font-size-stat: var(--font-size-stat-desktop);
+  }
 }
 
 @theme inline {
@@ -39,6 +160,87 @@ body {
   outline: 2px solid var(--brand-accent);
   outline-offset: 4px;
 }
+
+@utility text-description {
+  font-size: var(--font-size-description);
+}
+
+@utility text-heading-h1 {
+  font-size: var(--font-size-h1);
+}
+@utility text-heading-h1-page {
+  font-size: var(--font-size-h1-page);
+}
+@utility text-heading-h1-product {
+  font-size: var(--font-size-h1-product);
+}
+@utility text-heading-h2 {
+  font-size: var(--font-size-h2);
+}
+@utility text-heading-h2-compact {
+  font-size: var(--font-size-h2-compact);
+}
+@utility text-heading-h2-banner {
+  font-size: var(--font-size-h2-banner);
+}
+@utility text-heading-h3 {
+  font-size: var(--font-size-h3);
+}
+@utility text-heading-h3-display {
+  font-size: var(--font-size-h3-display);
+}
+@utility text-heading-h3-large {
+  font-size: var(--font-size-h3-large);
+}
+@utility text-heading-h4 {
+  font-size: var(--font-size-h4);
+}
+@utility text-subheading {
+  font-size: var(--font-size-subheading);
+}
+@utility text-subheading-large {
+  font-size: var(--font-size-subheading-large);
+}
+@utility text-subheading-related {
+  font-size: var(--font-size-subheading-related);
+}
+@utility text-nav {
+  font-size: var(--font-size-nav);
+}
+@utility text-nav-menu {
+  font-size: var(--font-size-nav-menu);
+}
+@utility text-button {
+  font-size: var(--font-size-button);
+}
+@utility text-button-compact {
+  font-size: var(--font-size-button-compact);
+}
+@utility text-button-large {
+  font-size: var(--font-size-button-large);
+}
+@utility text-label {
+  font-size: var(--font-size-label);
+}
+@utility text-label-compact {
+  font-size: var(--font-size-label-compact);
+}
+@utility text-label-small {
+  font-size: var(--font-size-label-small);
+}
+@utility text-label-footer {
+  font-size: var(--font-size-label-footer);
+}
+@utility text-footer-link {
+  font-size: var(--font-size-footer-link);
+}
+@utility text-caption {
+  font-size: var(--font-size-caption);
+}
+@utility text-stat {
+  font-size: var(--font-size-stat);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

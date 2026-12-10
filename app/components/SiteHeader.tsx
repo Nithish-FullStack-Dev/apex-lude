@@ -128,14 +128,14 @@ export function SiteHeader() {
                     aria-current={
                       path.startsWith(link.href) ? "page" : undefined
                     }
-                    className={`relative inline-flex items-center gap-1 py-4 text-[10px] font-bold uppercase tracking-[0.13em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-primary after:transition-transform after:duration-300 hover:text-primary hover:after:scale-x-100 ${path.startsWith(link.href) ? "text-primary after:scale-x-100" : "after:scale-x-0"}`}
+                    className={`relative inline-flex items-center gap-1 py-4 text-nav font-bold uppercase tracking-[0.13em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-primary after:transition-transform after:duration-300 hover:text-primary hover:after:scale-x-100 ${path.startsWith(link.href) ? "text-primary after:scale-x-100" : "after:scale-x-0"}`}
                   >
                     Products <ChevronDown size={13} />
                   </Link>
                   <div
                     className={`absolute top-full left-0 w-[520px] border border-line bg-background p-6 shadow-2xl transition-all duration-200 ${productsOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"}`}
                   >
-                    <p className="mb-4 text-[10px] uppercase tracking-widest text-primary">
+                    <p className="mb-4 text-nav uppercase tracking-widest text-primary">
                       Explore the range
                     </p>
                     <div className="grid grid-cols-2 gap-x-6">
@@ -143,7 +143,7 @@ export function SiteHeader() {
                         <Link
                           key={p.id}
                           href={`/products/${p.id}`}
-                          className="border-t border-line py-3 text-xs transition-colors hover:text-primary"
+                          className="border-t border-line py-3 text-nav transition-colors hover:text-primary"
                         >
                           {p.title}
                         </Link>
@@ -156,7 +156,7 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   aria-current={path === link.href ? "page" : undefined}
-                  className={`relative py-4 text-[10px] font-bold uppercase tracking-[0.13em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-primary after:transition-transform after:duration-300 hover:text-primary hover:after:scale-x-100 ${path === link.href ? "text-primary after:scale-x-100" : "after:scale-x-0"}`}
+                  className={`relative py-4 text-nav font-bold uppercase tracking-[0.13em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-primary after:transition-transform after:duration-300 hover:text-primary hover:after:scale-x-100 ${path === link.href ? "text-primary after:scale-x-100" : "after:scale-x-0"}`}
                 >
                   {link.label}
                 </Link>
@@ -166,7 +166,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-5">
             <Link
               href="/contact"
-              className="hidden items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-primary sm:inline-flex"
+              className="hidden items-center gap-2 text-button-compact font-bold uppercase tracking-widest text-primary sm:inline-flex"
             >
               Enquire <ArrowUpRight size={16} />
             </Link>
@@ -176,7 +176,7 @@ export function SiteHeader() {
               onClick={() => setOpen(true)}
               aria-label="Open navigation"
               aria-expanded={open}
-              className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest xl:hidden"
+              className="inline-flex items-center gap-2 text-button-compact font-bold uppercase tracking-widest xl:hidden"
             >
               Menu <Menu size={22} />
             </button>
@@ -193,14 +193,14 @@ export function SiteHeader() {
       >
         <div className="mx-auto max-w-[1600px] px-5 py-6 sm:px-8 lg:px-14">
           <div className="flex items-center justify-between border-b border-line pb-5">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-primary">
+            <span className="text-label font-bold uppercase tracking-widest text-primary">
               Navigation
             </span>
             <button
               type="button"
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-widest"
+              className="inline-flex items-center gap-2 text-button-large uppercase tracking-widest"
             >
               Close <X size={20} />
             </button>
@@ -218,15 +218,19 @@ export function SiteHeader() {
                 tabIndex={open ? 0 : -1}
                 className="group flex items-center gap-5 border-b border-line py-4"
               >
-                <span className="text-[10px] text-primary">0{i + 1}</span>
-                <span className="font-heading text-3xl font-medium tracking-tight transition-transform group-hover:translate-x-2 sm:text-5xl">
+                <span className="text-label-compact text-primary">
+                  0{i + 1}
+                </span>
+                <span className="font-heading text-nav-menu font-medium tracking-tight transition-transform group-hover:translate-x-2">
                   {link.label}
                 </span>
                 <ArrowUpRight size={20} className="ml-auto text-primary" />
               </Link>
             ))}
           </nav>
-          <p className="text-xs text-muted">Automotive · Industrial · Marine</p>
+          <p className="text-label-small text-muted">
+            Automotive · Industrial · Marine
+          </p>
         </div>
       </div>
     </>

@@ -33,7 +33,7 @@ export default function QualityPage() {
           <h2 className={`${heading} mt-6`}>
             Specify with <span className="text-primary">confidence.</span>
           </h2>
-          <p className="mt-7 text-sm leading-8 text-muted">
+          <p className="mt-7 text-description leading-8 text-muted">
             Our category pages list available grades and common industry
             specification families. They are a starting point for a technical
             discussion, not a substitute for a current product data sheet.
@@ -69,10 +69,10 @@ export default function QualityPage() {
               key={number}
               className="grid grid-cols-[2rem_1fr] gap-5 border-t border-line py-6"
             >
-              <span className="text-xs text-primary">{number}</span>
+              <span className="text-label-small text-primary">{number}</span>
               <div>
-                <h3 className="font-heading text-xl">{title}</h3>
-                <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
+                <h3 className="font-heading text-heading-h4">{title}</h3>
+                <p className="mt-3 max-w-xl text-description leading-7 text-muted">
                   {copy}
                 </p>
               </div>

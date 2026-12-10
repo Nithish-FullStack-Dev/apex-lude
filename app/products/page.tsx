@@ -33,7 +33,7 @@ export default function ProductsPage() {
               From engine to <span className="text-primary">industry.</span>
             </h2>
           </div>
-          <p className="max-w-lg self-end text-sm leading-8 text-muted">
+          <p className="max-w-lg self-end text-description leading-8 text-muted">
             Category information is an overview. Always check the current
             technical sheet, equipment requirements and packaging availability
             for the product you select.

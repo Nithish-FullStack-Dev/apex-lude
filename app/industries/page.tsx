@@ -42,17 +42,19 @@ export default function IndustriesPage() {
               className="grid scroll-mt-28 gap-8 border-t border-line pt-8 lg:grid-cols-2 lg:items-center lg:gap-16"
             >
               <div className={index % 2 ? "lg:order-2" : ""}>
-                <span className="text-[11px] text-primary">
+                <span className="text-label text-primary">
                   0{index + 1} / 0{INDUSTRY_SECTORS.length}
                 </span>
-                <h3 className="mt-5 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
+                <h3 className="mt-5 font-heading text-heading-h3-display font-semibold tracking-tight">
                   {sector.name}
                 </h3>
-                <p className="mt-3 text-sm text-primary">{sector.subtitle}</p>
-                <p className="mt-6 max-w-xl text-sm leading-8 text-muted">
+                <p className="mt-3 text-description text-primary">
+                  {sector.subtitle}
+                </p>
+                <p className="mt-6 max-w-xl text-description leading-8 text-muted">
                   {sector.description}
                 </p>
-                <p className="mt-5 text-xs leading-6 text-muted">
+                <p className="mt-5 text-description leading-6 text-muted">
                   Application focus: {sector.operatingFocus}
                 </p>
                 <div className="mt-7 flex flex-wrap gap-2">
@@ -65,7 +67,7 @@ export default function IndustriesPage() {
                         <Link
                           key={name}
                           href={`/products/${product.id}`}
-                          className="inline-flex items-center gap-2 border border-line px-3 py-2 text-[10px] uppercase tracking-wider transition-colors hover:border-primary hover:text-primary"
+                          className="inline-flex items-center gap-2 border border-line px-3 py-2 text-button-compact uppercase tracking-wider transition-colors hover:border-primary hover:text-primary"
                         >
                           {name}
                           <ArrowUpRight size={13} />

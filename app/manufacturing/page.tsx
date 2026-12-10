@@ -35,7 +35,7 @@ export default function ManufacturingPage() {
             From product brief to{" "}
             <span className="text-primary">application.</span>
           </h2>
-          <p className="mt-7 max-w-xl text-sm leading-8 text-muted">
+          <p className="mt-7 max-w-xl text-description leading-8 text-muted">
             The published portfolio covers passenger and commercial engine oils,
             industrial fluids, greases and service products. Each application
             has its own viscosity and performance requirements. Our team can
@@ -74,9 +74,11 @@ export default function ManufacturingPage() {
               ],
             ].map(([number, title, copy]) => (
               <div key={number} className="border-t border-primary pt-6">
-                <span className="text-xs text-primary">{number}</span>
-                <h3 className="mt-8 font-heading text-2xl">{title}</h3>
-                <p className="mt-4 text-sm leading-7 text-muted">{copy}</p>
+                <span className="text-label-small text-primary">{number}</span>
+                <h3 className="mt-8 font-heading text-heading-h3">{title}</h3>
+                <p className="mt-4 text-description leading-7 text-muted">
+                  {copy}
+                </p>
               </div>
             ))}
           </div>

@@ -592,16 +592,11 @@ export function ContactForm({ selected }: ContactFormProps) {
             border-b border-line pb-5
           "
         >
-          <span
-            className="
-              text-[13px] font-bold uppercase
-              tracking-wider text-primary
-            "
-          >
+          <span className="text-label-compact font-bold uppercase tracking-widest text-primary">
             Product / business enquiry
           </span>
 
-          <span className="text-[12px] text-muted">* Required</span>
+          <span className="text-label-small text-muted">* Required</span>
         </div>
 
         {/* BASIC INFORMATION */}
@@ -757,7 +752,7 @@ export function ContactForm({ selected }: ContactFormProps) {
                 id="apex-lubes-phone-hint"
                 className="
                   flex items-center justify-between
-                  gap-2 text-[12px] text-muted
+                  gap-2 text-description text-muted
                 "
               >
                 <span>
@@ -834,7 +829,7 @@ export function ContactForm({ selected }: ContactFormProps) {
                   key={category}
                   value={category}
                   className="
-                    bg-[#222930] text-[14px]
+                    bg-[#222930] text-description
                     font-normal text-white
                   "
                 >
@@ -905,7 +900,7 @@ export function ContactForm({ selected }: ContactFormProps) {
             <span
               id="apex-lubes-message-count"
               className="
-                shrink-0 text-[12px] font-normal
+                shrink-0 text-description font-normal
                 tracking-normal tabular-nums text-muted
               "
             >
@@ -918,7 +913,7 @@ export function ContactForm({ selected }: ContactFormProps) {
 
         <p
           className="
-            mt-6 text-[13px]
+            mt-6 text-label-footer
             leading-relaxed text-muted
           "
         >
@@ -935,7 +930,7 @@ export function ContactForm({ selected }: ContactFormProps) {
             ${button}
             group mt-6 flex min-h-14
             w-full items-center justify-between
-            gap-4 text-[14px]
+            gap-4 text-button-large
             transition-all duration-300
             disabled:cursor-not-allowed
             disabled:opacity-60
@@ -971,7 +966,7 @@ export function ContactForm({ selected }: ContactFormProps) {
           {status && (
             <p
               className="
-                mt-4 text-[13px]
+                mt-4 text-description
                 leading-relaxed text-muted
               "
             >
@@ -989,7 +984,7 @@ export function ContactForm({ selected }: ContactFormProps) {
             >
               <p
                 className="
-                  text-[12px] font-semibold
+                  text-label-compact font-semibold
                   uppercase tracking-wider
                   text-foreground
                 "
@@ -999,7 +994,7 @@ export function ContactForm({ selected }: ContactFormProps) {
 
               <p
                 className="
-                  mt-1 text-lg font-bold
+                  mt-1 text-heading-h2-compact font-bold
                   tracking-wide text-foreground
                 "
               >
