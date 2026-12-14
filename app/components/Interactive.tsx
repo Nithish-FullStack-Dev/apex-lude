@@ -10,6 +10,7 @@ import { INDUSTRY_SECTORS, PRODUCT_CATEGORIES } from "../data/apexData";
 import { PRODUCT_VISUALS } from "../data/visualAssets";
 import { filterProductsByQuery } from "../utils/apexLogic";
 import { AnimatedCounter, ImageReveal } from "./motion/Motion";
+import { heading, shell } from "./ui";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -206,175 +207,106 @@ const featuredVisuals = [
 ];
 
 export function FeaturedRange() {
-  const root = useRef<HTMLElement>(null);
-  const visual = useRef<HTMLDivElement>(null);
-  const activeRef = useRef(0);
-
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    if (
-      !root.current ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !matchMedia("(min-width: 1024px)").matches
-    ) {
-      return;
-    }
-
-    const context = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: root.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.5,
-        onUpdate: (self) => {
-          const next = Math.min(
-            featured.length - 1,
-            Math.floor(self.progress * featured.length),
-          );
-
-          if (next !== activeRef.current) {
-            activeRef.current = next;
-            setActive(next);
-          }
-        },
-      });
-    }, root);
-
-    return () => context.revert();
-  }, []);
-
-  useEffect(() => {
-    if (
-      !visual.current ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-
-    const image = visual.current.querySelector("img");
-
-    if (!image) return;
-
-    const context = gsap.context(() => {
-      gsap.fromTo(
-        visual.current,
-        {
-          clipPath: "inset(0 0 100% 0)",
-          opacity: 0.65,
-        },
-        {
-          clipPath: "inset(0 0 0% 0)",
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.inOut",
-          clearProps: "clipPath,opacity",
-        },
-      );
-
-      gsap.fromTo(
-        image,
-        {
-          scale: 1.14,
-          yPercent: 3,
-        },
-        {
-          scale: 1,
-          yPercent: 0,
-          duration: 1.1,
-          ease: "power3.out",
-          clearProps: "transform",
-        },
-      );
-    }, visual);
-
-    return () => context.revert();
-  }, [active]);
-
-  const product = featured[active];
-
   return (
-    <section ref={root} className="relative lg:h-[230vh]">
-      <div className="mx-auto grid max-w-[1600px] gap-8 px-5 py-16 sm:px-8 lg:sticky lg:top-0 lg:h-svh lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16 lg:px-14 2xl:px-20">
-        <div className="flex flex-col justify-center">
-          <p className="text-label font-bold uppercase tracking-[0.22em] text-primary">
-            The portfolio / In focus
-          </p>
-
-          <AnimatedCounter
-            value={8}
-            className="mt-7 font-heading text-stat leading-none font-semibold tracking-[-0.1em] text-primary"
-          />
-
-          <p className="mt-2 text-label-small uppercase tracking-widest text-muted">
-            Product families
-          </p>
-
-          <div className="mt-12 border-t border-line pt-6">
-            <span className="text-label-small text-primary">
-              0{active + 1} / 03
-            </span>
-
-            <h3
-              key={product.id}
-              className="mt-4 max-w-lg font-heading text-heading-h3-display font-semibold leading-[1.08] tracking-[-0.055em]"
-            >
-              {product.title}
-            </h3>
-
-            <p className="mt-5 max-w-lg text-description leading-7 text-muted md:leading-8">
-              {product.description}
+    <section className="bg-background py-20 md:py-28">
+      <div className={shell}>
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p className="text-label font-bold uppercase tracking-[0.22em] text-primary">
+              The portfolio / In focus
             </p>
 
-            <Link
-              href={`/products/${product.id}`}
-              className="group mt-7 inline-flex items-center gap-4 border-b border-primary pb-2 text-button-large font-bold uppercase tracking-widest text-primary"
-            >
-              Explore range
-              <ArrowUpRight
-                size={17}
-                className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
-            </Link>
+            <h2 className={`${heading} mt-6`}>
+              Engineered for{" "}
+              <span className="text-primary">every performance.</span>
+            </h2>
           </div>
 
-          <div className="mt-9 flex gap-2" aria-label="Featured product ranges">
-            {featured.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`Show ${item.title}`}
-                aria-pressed={active === index}
-                onClick={() => {
-                  activeRef.current = index;
-                  setActive(index);
-                }}
-                className={`h-1.5 flex-1 transition-colors ${
-                  active === index ? "bg-primary" : "bg-line hover:bg-muted"
-                }`}
-              />
-            ))}
+          <p className="max-w-lg text-description leading-relaxed text-muted lg:justify-self-end">
+            Discover our featured lubricant ranges, developed to support
+            automotive performance, industrial applications and diverse
+            operating requirements across different industries.
+          </p>
+        </div>
+
+        <div className="mt-12 flex flex-wrap items-center gap-5 border-y border-line py-6">
+          <span className="font-heading text-stat font-semibold leading-none tracking-tight text-primary">
+            08
+          </span>
+
+          <div>
+            <h3 className="font-heading text-heading-h3 font-semibold">
+              Product Families
+            </h3>
+
+            <p className="mt-2 text-description text-muted">
+              Automotive and industrial lubrication solutions.
+            </p>
           </div>
         </div>
 
-        <div
-          ref={visual}
-          className="relative min-h-[350px] overflow-hidden bg-secondary sm:min-h-[520px] lg:h-[72vh]"
-        >
-          <Image
-            key={featuredVisuals[active].src}
-            src={featuredVisuals[active].src}
-            alt={featuredVisuals[active].alt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 55vw"
-            className="object-cover"
-          />
+        <div className="mt-12 flex flex-col gap-12 md:gap-16 lg:gap-20">
+          {featured.map((product, index) => {
+            const isReversed = index % 2 !== 0;
+            const visual = featuredVisuals[index];
 
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
+            return (
+              <article
+                key={product.id}
+                className="grid min-w-0 items-center gap-8 lg:grid-cols-2 lg:gap-16"
+              >
+                <div
+                  className={`relative aspect-[4/3] min-w-0 overflow-hidden bg-secondary ${
+                    isReversed ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  <Image
+                    src={visual.src}
+                    alt={visual.alt}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
 
-          <span className="absolute right-5 bottom-5 text-label-compact font-bold uppercase tracking-widest text-foreground">
-            {product.technicalLabel}
-          </span>
+                <div
+                  className={`flex min-w-0 flex-col items-start justify-center ${
+                    isReversed ? "lg:order-2" : "lg:order-1"
+                  }`}
+                >
+                  <span className="text-label font-bold uppercase tracking-[0.22em] text-primary">
+                    Featured Range / {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <h3 className="mt-5 font-heading text-heading-h3-display font-semibold leading-[1.1] tracking-[-0.055em]">
+                    {product.title}
+                  </h3>
+
+                  <p className="mt-6 text-description leading-relaxed text-muted">
+                    {product.description}
+                  </p>
+
+                  <div className="mt-8 w-full border-y border-line py-5">
+                    <span className="text-label font-semibold uppercase tracking-widest text-primary">
+                      Technical Overview
+                    </span>
+
+                    <p className="mt-3 text-description leading-relaxed text-muted">
+                      {product.technicalLabel}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={`/products/${product.id}`}
+                    className="mt-8 inline-flex items-center gap-4 border-b border-primary pb-2 text-button-large font-bold uppercase tracking-widest text-primary"
+                  >
+                    Explore Range
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

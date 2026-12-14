@@ -170,63 +170,67 @@ export default function HomePage() {
         </div>
       </MotionStage>
 
-      <section className="bg-secondary py-20 md:py-28">
-        <div className={shell}>
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
+      <section className="relative isolate overflow-hidden bg-secondary py-20 md:py-28">
+        <div className={`${shell} relative z-10`}>
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
             <div>
               <Label>02 / Product portfolio</Label>
 
-              <h2 data-no-motion className={`${heading} mt-6`}>
-                <TextReveal text="The right range for" />{" "}
-                <span className="text-primary">
-                  <TextReveal text="every application." />
-                </span>
+              <h2 className={`${heading} mt-6`}>
+                The right range for{" "}
+                <span className="text-primary">every application.</span>
               </h2>
             </div>
 
-            <p className="max-w-lg text-description leading-8 text-muted lg:justify-self-end">
-              Explore available categories, grades and use cases. Each range
-              page gives an overview; confirm exact specifications and packaging
-              with the team.
+            <p className="max-w-lg text-description leading-relaxed text-muted lg:justify-self-end">
+              Explore our range of automotive and industrial lubricants,
+              designed to support different vehicle types, machinery and
+              operating requirements.
             </p>
           </div>
 
-          <StaggerReveal
-            className="mt-12 grid gap-px bg-line md:grid-cols-2 xl:grid-cols-4"
-            stagger={0.07}
-          >
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {PRODUCT_CATEGORIES.map((product, i) => (
               <Link
-                data-reveal
                 key={product.id}
                 href={`/products/${product.id}`}
-                className="group relative flex min-h-80 flex-col overflow-hidden bg-background p-6 transition-colors hover:bg-background/80"
+                className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/15 bg-linear-to-br from-white/10 to-white/2 p-3 shadow-[0_8px_32px_rgba(0,0,0,0.15)] backdrop-blur-2xl transition-colors duration-300 hover:border-primary/50 hover:from-white/15"
               >
-                <div className="absolute inset-x-0 top-0 h-40 opacity-30 transition-opacity duration-500 group-hover:opacity-70">
-                  <ProductVisual index={i} alt="" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/50 to-transparent" />
+
+                <div className="relative aspect-[16/11] overflow-hidden rounded-xl">
+                  <ProductVisual index={i} alt={product.title} />
+
+                  <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/30 px-3 py-2 text-label-compact font-semibold text-white backdrop-blur-xl">
+                    {product.index} /{" "}
+                    {String(PRODUCT_CATEGORIES.length).padStart(2, "0")}
+                  </span>
                 </div>
 
-                <span className="relative z-10 text-label-compact font-bold text-primary">
-                  {product.index} / 08
-                </span>
-
-                <div className="relative z-10 mt-auto">
-                  <h3 className="font-heading text-heading-h3 font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-1">
+                <div className="relative flex flex-1 flex-col px-3 pb-4 pt-6 md:px-4">
+                  <h3 className="font-heading text-heading-h3 font-semibold leading-tight tracking-tight">
                     {product.title}
                   </h3>
 
-                  <p className="mt-3 text-description leading-6 text-muted transition-transform duration-500 group-hover:translate-x-1">
+                  <p className="mt-3 text-description leading-relaxed text-muted">
                     {product.applications[0]}
                   </p>
 
-                  <ArrowUpRight
-                    size={20}
-                    className="mt-5 text-primary transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-                  />
+                  <div className="mt-auto pt-6">
+                    <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-5">
+                      <span className="text-button font-semibold uppercase tracking-wider text-primary">
+                        Explore Range
+                      </span>
+
+                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-primary backdrop-blur-md transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-background">
+                        <ArrowUpRight size={20} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </Link>
             ))}
-          </StaggerReveal>
+          </div>
         </div>
       </section>
 
