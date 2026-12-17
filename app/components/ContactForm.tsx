@@ -620,7 +620,7 @@ export function ContactForm({ selected }: ContactFormProps) {
                 aria-describedby={
                   errors.phone ? "apex-lubes-phone-error" : undefined
                 }
-                maxLength={activeCountry?.max ?? 15}
+                maxLength={10}
               />
 
               {errors.phone && (
