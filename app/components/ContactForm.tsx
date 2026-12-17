@@ -133,47 +133,13 @@ const selectClass =
    PHONE VALIDATION
 ========================================= */
 
-function validatePhone(phone: string, countryCode: string): string | undefined {
+function validatePhone(phone: string): string | undefined {
   if (!phone) {
     return "Mobile number is required.";
   }
 
-  if (countryCode === "other") {
-    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-      return "Enter a valid international number with country code.";
-    }
-
-    if (phone.startsWith("+91") && !/^\+91[6-9]\d{9}$/.test(phone)) {
-      return "Enter a valid Indian mobile number.";
-    }
-
-    if (phone.startsWith("+971") && !/^\+9715[024568]\d{7}$/.test(phone)) {
-      return "Enter a valid UAE mobile number.";
-    }
-
-    return undefined;
-  }
-
-  const country = COUNTRIES.find((item) => item.code === countryCode);
-
-  if (!country) {
-    return "Please select a country code.";
-  }
-
-  if (!/^\d+$/.test(phone)) {
-    return "Mobile number must contain only digits.";
-  }
-
-  if (phone.length < country.min || phone.length > country.max) {
-    return `Enter a valid ${country.min}-digit mobile number.`;
-  }
-
-  if (countryCode === "+91" && !/^[6-9]\d{9}$/.test(phone)) {
-    return "Enter a valid Indian mobile number.";
-  }
-
-  if (countryCode === "+971" && !/^5[024568]\d{7}$/.test(phone)) {
-    return "Enter a valid UAE mobile number.";
+  if (!/^\d{8,15}$/.test(phone)) {
+    return "Enter a valid mobile number (8–15 digits).";
   }
 
   if (/^(\d)\1+$/.test(phone)) {
@@ -187,10 +153,7 @@ function validatePhone(phone: string, countryCode: string): string | undefined {
    FORM VALIDATION
 ========================================= */
 
-function validateForm(
-  values: ContactInquiryInput,
-  countryCode: string,
-): FormErrors {
+function validateForm(values: ContactInquiryInput): FormErrors {
   const errors: FormErrors = {};
 
   if (
@@ -208,7 +171,7 @@ function validateForm(
     errors.email = "Please enter a valid email address.";
   }
 
-  const phoneError = validatePhone(values.phone, countryCode);
+  const phoneError = validatePhone(values.phone);
 
   if (phoneError) {
     errors.phone = phoneError;
@@ -308,37 +271,7 @@ export function ContactForm({ selected }: ContactFormProps) {
     }
 
     if (key === "phone") {
-      if (countryCode === "other") {
-        const digits = value.replace(/\D/g, "").slice(0, 15);
-
-        sanitizedValue = digits ? `+${digits}` : "";
-      } else {
-        let digits = value.replace(/\D/g, "");
-
-        const code = countryCode.replace("+", "");
-
-        const maxLength = activeCountry?.max ?? 15;
-
-        // Handle pasted international numbers.
-        if (
-          digits.startsWith(code) &&
-          digits.length === maxLength + code.length
-        ) {
-          digits = digits.slice(code.length);
-        } else if (
-          digits.startsWith(`00${code}`) &&
-          digits.length === maxLength + code.length + 2
-        ) {
-          digits = digits.slice(code.length + 2);
-        }
-
-        // Remove a domestic leading zero.
-        if (digits.startsWith("0") && digits.length === maxLength + 1) {
-          digits = digits.slice(1);
-        }
-
-        sanitizedValue = digits.slice(0, maxLength);
-      }
+      sanitizedValue = value.replace(/\D/g, "").slice(0, 15);
     }
 
     setForm((current) => ({
@@ -390,7 +323,7 @@ export function ContactForm({ selected }: ContactFormProps) {
       [key]: form[key].trim(),
     };
 
-    const next = validateForm(cleaned, countryCode);
+    const next = validateForm(cleaned);
 
     setErrors((current) => ({
       ...current,
@@ -416,7 +349,7 @@ export function ContactForm({ selected }: ContactFormProps) {
       message: form.message.trim(),
     };
 
-    const validationErrors = validateForm(clean, countryCode);
+    const validationErrors = validateForm(clean);
 
     setErrors(validationErrors);
 
@@ -458,15 +391,12 @@ export function ContactForm({ selected }: ContactFormProps) {
         requestIdRef.current = crypto.randomUUID();
       }
 
-      const internationalPhone =
-        countryCode === "other" ? clean.phone : `${countryCode}${clean.phone}`;
-
       const payload = {
         source: SOURCE,
         division: "Apex Natural Lubes & Chemicals FZCO",
         name: clean.name,
         email: clean.email,
-        phone: internationalPhone,
+        phone: clean.phone,
         company: clean.company,
         category: clean.category,
         message: clean.message,
@@ -670,100 +600,35 @@ export function ContactForm({ selected }: ContactFormProps) {
 
           <div className="flex min-w-0 flex-col gap-2">
             <label htmlFor="apex-lubes-phone" className={labelClass}>
-              Mobile number *
-            </label>
-
-            <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
-              {/* COUNTRY CODE SELECT */}
-
-              <div className="relative w-[76px] sm:w-[84px] shrink-0">
-                <select
-                  name="countryCode"
-                  aria-label="Country calling code"
-                  value={countryCode}
-                  disabled={isSubmitting}
-                  onChange={(e) => changeCountry(e.target.value)}
-                  className={`
-                    ${selectClass.replace("px-3 pr-9", "px-2 pr-6")}
-                  `}
-                >
-                  {COUNTRIES.map((country) => (
-                    <option
-                      key={country.code}
-                      value={country.code}
-                      className="bg-background text-foreground"
-                    >
-                      {country.code === "other" ? "Other" : country.code}
-                    </option>
-                  ))}
-                </select>
-
-                <ChevronDown
-                  size={15}
-                  aria-hidden="true"
-                  className="
-                    pointer-events-none absolute
-                    right-2 top-1/2
-                    -translate-y-1/2 text-primary
-                  "
-                />
-              </div>
-
-              {/* MOBILE INPUT */}
+              <span>Mobile number *</span>
 
               <input
                 id="apex-lubes-phone"
                 name="phone"
                 type="tel"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                autoComplete="tel-national"
                 required
-                inputMode="tel"
-                autoComplete={countryCode === "other" ? "tel" : "tel-national"}
-                placeholder={
-                  countryCode === "other"
-                    ? "+ Country code"
-                    : countryCode === "+971"
-                      ? "50 123 4567"
-                      : "Mobile number"
-                }
-                className={`${inputClass} h-12 min-w-0`}
+                placeholder="Enter mobile number"
+                className={`${inputClass} h-12`}
                 value={form.phone}
                 disabled={isSubmitting}
                 onChange={(e) => update("phone", e.target.value)}
                 onBlur={() => handleBlur("phone")}
                 aria-invalid={Boolean(errors.phone)}
                 aria-describedby={
-                  errors.phone
-                    ? "apex-lubes-phone-error"
-                    : "apex-lubes-phone-hint"
+                  errors.phone ? "apex-lubes-phone-error" : undefined
                 }
+                maxLength={activeCountry?.max ?? 15}
               />
-            </div>
 
-            {errors.phone ? (
-              <small id="apex-lubes-phone-error" className={errorClass}>
-                {errors.phone}
-              </small>
-            ) : (
-              <div
-                id="apex-lubes-phone-hint"
-                className="
-                  flex items-center justify-between
-                  gap-2 text-description text-muted
-                "
-              >
-                <span>
-                  {countryCode === "other"
-                    ? "Include your country code"
-                    : activeCountry?.label}
-                </span>
-
-                {countryCode !== "other" && (
-                  <span className="shrink-0 tabular-nums">
-                    {form.phone.length}/{activeCountry?.max}
-                  </span>
-                )}
-              </div>
-            )}
+              {errors.phone && (
+                <small id="apex-lubes-phone-error" className={errorClass}>
+                  {errors.phone}
+                </small>
+              )}
+            </label>
           </div>
 
           {/* COMPANY */}

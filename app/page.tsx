@@ -82,21 +82,66 @@ export default function HomePage() {
       <Values />
       <FAQ />
       <section className={shell + " " + section}>
-        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left content */}
+          <div className="min-w-0 lg:col-span-5">
             <Label>Business enquiries</Label>
+
             <h2 className={heading + " mt-5"}>
               Let&apos;s move your business{" "}
               <span className="text-apex-accent-accessible dark:text-apex-accent">
                 forward.
               </span>
             </h2>
+
             <p className="mt-6 text-lg leading-8 text-secondary">
-              Share the product family, application or supply requirement. The
-              existing enquiry form routes your request to the team.
+              Looking for automotive lubricants, industrial oils or bulk supply
+              solutions? Share your requirements with Apex Lube to discuss
+              suitable products for your business.
             </p>
+
+            <div className="mt-8 space-y-4">
+              {[
+                {
+                  title: "Product Enquiries",
+                  description:
+                    "Explore automotive oils, industrial lubricants, greases and specialty products for your application.",
+                },
+                {
+                  title: "Bulk Supply & Distribution",
+                  description:
+                    "Share your quantity requirements, distribution plans and business needs.",
+                },
+                {
+                  title: "Technical Support",
+                  description:
+                    "Request product specifications and share your machinery or vehicle lubrication requirements.",
+                },
+              ].map((item, index) => (
+                <article
+                  key={item.title}
+                  className="apex-glass-surface apex-glass-adaptive rounded-2xl p-5 md:p-6"
+                >
+                  <span className="font-mono text-xs font-semibold tracking-widest text-apex-accent-accessible dark:text-apex-accent">
+                    0{index + 1}
+                  </span>
+
+                  <h3 className="mt-2 font-display text-xl font-bold text-foreground">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-2 text-base leading-7 text-secondary">
+                    {item.description}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
-          <ContactForm />
+
+          {/* Right-side form */}
+          <div className="w-full min-w-0 lg:col-span-7">
+            <ContactForm />
+          </div>
         </div>
       </section>
       {/* <EnquiryBand
