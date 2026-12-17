@@ -5,82 +5,73 @@ import {
   Label,
   PageHero,
   heading,
-  section,
   shell,
+  section,
 } from "../components/ui";
-
 export const metadata: Metadata = {
-  title: "Quality & Product Information",
+  title: "Product Information",
   description:
-    "Understand how to verify Apex lubricant grades, specifications, approvals and technical documentation.",
+    "How to request and verify current lubricant specifications for your application.",
 };
-
 export default function QualityPage() {
+  const steps = [
+    [
+      "01",
+      "Define the equipment",
+      "Identify the equipment maker's required fluid type and operating conditions.",
+    ],
+    [
+      "02",
+      "Choose a product family",
+      "Use the portfolio and application pages to narrow the relevant range.",
+    ],
+    [
+      "03",
+      "Request current data",
+      "Ask for the exact product's current technical sheet, available grades and packaging.",
+    ],
+    [
+      "04",
+      "Confirm suitability",
+      "Review the current data against the equipment requirement before use.",
+    ],
+  ];
   return (
     <main>
       <PageHero
-        label="Quality / 05"
-        title="Clarity at every"
-        accent="selection."
-        description="Product performance starts with matching the actual product data to the equipment, duty and operating conditions."
+        label="Product information / 05"
+        title="Select with"
+        accent="confidence."
+        description="Good product selection begins with current technical information and a clear application brief."
         image="/assets/images/industry_automotive_performance_1795415831855.jpg"
       />
-      <section
-        className={`${shell} ${section} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}
-      >
-        <div>
-          <Label>How to verify</Label>
-          <h2 className={`${heading} mt-6`}>
-            Specify with <span className="text-primary">confidence.</span>
-          </h2>
-          <p className="mt-7 text-description leading-8 text-muted">
-            Our category pages list available grades and common industry
-            specification families. They are a starting point for a technical
-            discussion, not a substitute for a current product data sheet.
-          </p>
-          <div className="mt-8">
-            <Action href="/products">Browse product ranges</Action>
-          </div>
-        </div>
-        <div>
-          {[
-            [
-              "01",
-              "Equipment requirement",
-              "Check the equipment manufacturer's specified viscosity grade, fluid type and performance standard.",
-            ],
-            [
-              "02",
-              "Product documentation",
-              "Request the current technical data sheet for the exact product and grade under consideration.",
-            ],
-            [
-              "03",
-              "Approvals and certification",
-              "Ask for documentary evidence of any approval or certification required by your procurement process. No specific certification is represented on this page without supporting documentation.",
-            ],
-            [
-              "04",
-              "Supply confirmation",
-              "Confirm the available pack size, market availability and any batch documentation directly with the team.",
-            ],
-          ].map(([number, title, copy]) => (
+      <section className={shell + " " + section}>
+        <Label>Product selection</Label>
+        <h2 className={heading + " mt-5"}>
+          A clear path to{" "}
+          <span className="text-apex-accent-accessible dark:text-apex-accent">
+            the right range.
+          </span>
+        </h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {steps.map(([n, t, d]) => (
             <div
-              key={number}
-              className="grid grid-cols-[2rem_1fr] gap-5 border-t border-line py-6"
+              key={n}
+              className="apex-glass-surface apex-glass-panel rounded-3xl p-8"
             >
-              <span className="text-label-small text-primary">{number}</span>
-              <div>
-                <h3 className="font-heading text-heading-h4">{title}</h3>
-                <p className="mt-3 max-w-xl text-description leading-7 text-muted">
-                  {copy}
-                </p>
-              </div>
+              <span className="font-mono text-sm text-apex-accent-accessible dark:text-apex-accent">
+                {n}
+              </span>
+              <h3 className="mt-4 font-display text-2xl font-bold">{t}</h3>
+              <p className="mt-3 text-secondary">{d}</p>
             </div>
           ))}
         </div>
+        <div className="mt-8">
+          <Action href="/products">Browse products</Action>
+        </div>
       </section>
-      <EnquiryBand title="Need a product document or specification?" />
+      <EnquiryBand title="Need a product document?" />
     </main>
   );
 }

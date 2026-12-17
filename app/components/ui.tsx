@@ -1,26 +1,25 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import {
-  HoverAnimation,
-  ImageReveal,
-  ScrollReveal,
-  TextReveal,
-} from "./motion/Motion";
 
 export const shell =
-  "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-14 2xl:px-20";
-
-export const section = "py-20 md:py-28 xl:py-36";
-
-export const eyebrow =
-  "text-label font-bold uppercase tracking-[0.22em] text-primary";
-
+  "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16";
 export const heading =
-  "font-heading text-heading-h2 font-semibold leading-[1.08] tracking-[-0.055em]";
-
+  "font-display text-[clamp(2.2rem,4vw,4.5rem)] font-bold leading-[1.08] tracking-[-.045em] text-page-primary";
+export const section = "md:py-12 py-8";
+export const eyebrow =
+  "font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-apex-accent-accessible dark:text-apex-accent";
 export const button =
-  "group inline-flex min-h-12 items-center justify-between gap-8 border border-primary bg-primary px-5 py-3 text-button font-bold uppercase tracking-[0.14em] text-background transition-colors duration-300 hover:bg-transparent hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+  "inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-apex-accent px-6 py-3 font-display text-sm font-bold text-apex-obsidian shadow-lg shadow-apex-accent/15 transition duration-300 hover:-translate-y-0.5 hover:bg-[#ffa447] focus-visible:outline-2";
 
+export function Label({ children }: { children: React.ReactNode }) {
+  return (
+    <p className={eyebrow}>
+      <span className="mr-2 inline-block h-px w-5 bg-current align-middle" />
+      {children}
+    </p>
+  );
+}
 export function Action({
   href,
   children,
@@ -31,35 +30,57 @@ export function Action({
   outline?: boolean;
 }) {
   return (
-    <HoverAnimation>
-      <Link
-        href={href}
-        className={`${button} ${
-          outline
-            ? "bg-transparent text-primary hover:bg-primary hover:text-background"
-            : ""
-        }`}
-      >
-        {children}
-
-        <ArrowUpRight
-          size={17}
-          className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-        />
-      </Link>
-    </HoverAnimation>
-  );
-}
-
-export function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <p className={`${eyebrow} flex items-center gap-3`}>
-      <span className="h-1.5 w-1.5 rotate-45 bg-primary" />
+    <Link
+      href={href}
+      className={
+        outline
+          ? "inline-flex min-h-12 items-center justify-center gap-3 rounded-xl border border-[var(--apex-divider)] bg-[var(--glass-subtle)] px-6 py-3 text-sm font-bold text-foreground transition hover:border-apex-accent hover:text-apex-accent-accessible dark:hover:text-apex-accent"
+          : button
+      }
+    >
       {children}
-    </p>
+      <ArrowUpRight size={17} aria-hidden="true" />
+    </Link>
   );
 }
-
+export function ImagePanel({
+  src,
+  alt,
+  className = "",
+  priority = false,
+  contain = false,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+  contain?: boolean;
+}) {
+  return (
+    <div
+      className={
+        "apex-glass-surface apex-glass-image-frame relative overflow-hidden rounded-3xl p-2.5 " +
+        className
+      }
+    >
+      <div
+        className={
+          "relative h-full min-h-[220px] overflow-hidden rounded-[1.2rem] " +
+          (contain ? "bg-white/60 dark:bg-black/20" : "")
+        }
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className={contain ? "object-contain" : "object-cover"}
+        />
+      </div>
+    </div>
+  );
+}
 export function PageHero({
   label,
   title,
@@ -74,128 +95,54 @@ export function PageHero({
   image?: string;
 }) {
   return (
-    <section className="relative isolate flex min-h-[70svh] flex-col justify-center overflow-hidden border-b border-line pt-36 pb-20 md:min-h-[78svh] md:pt-48 md:pb-28">
+    <section className="relative isolate flex min-h-[500px] items-center overflow-hidden pt-32 pb-20 text-white md:min-h-[620px]">
       {image && (
-        <div className="absolute inset-y-0 right-0 -z-10 w-full opacity-20 md:w-1/2 md:opacity-40">
-          <ImageReveal
+        <>
+          <Image
             src={image}
             alt=""
+            fill
             priority
-            sizes="(max-width: 768px) 100vw, 50vw"
-            immediate
-            className="h-full w-full"
+            sizes="100vw"
+            className="-z-20 object-cover"
           />
-
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-background/20" />
-        </div>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-apex-obsidian/90 via-apex-obsidian/70 to-apex-obsidian/40" />
+        </>
       )}
-
-      <ScrollReveal className={shell} stagger={0.18}>
-        <div data-reveal>
-          <Label>{label}</Label>
-        </div>
-
-        <h1 className="mt-8 max-w-5xl font-heading text-heading-h1-page leading-[1.04] font-semibold tracking-[-0.075em]">
-          <TextReveal text={title} immediate className="block" />
-
-          {accent && (
-            <TextReveal
-              text={accent}
-              immediate
-              delay={0.12}
-              className="block text-primary"
-            />
-          )}
+      {!image && <div className="absolute inset-0 -z-10 bg-apex-graphite" />}
+      <div className={shell}>
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-apex-accent">
+          {label}
+        </p>
+        <h1 className="mt-7 max-w-5xl break-words font-display text-[clamp(2.5rem,7vw,7rem)] font-extrabold leading-[.98] uppercase tracking-[-.045em]">
+          {title} {accent && <span className="text-apex-accent">{accent}</span>}
         </h1>
-
-        <p
-          data-reveal
-          className="mt-8 max-w-xl text-description leading-8 text-muted"
-        >
+        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/85">
           {description}
         </p>
-      </ScrollReveal>
-
-      <div
-        className={`${shell} mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line/70 pt-5 text-label-compact font-bold uppercase tracking-[0.2em] text-muted`}
-      >
-        <span>UAE / Automotive / Industrial</span>
-
-        <span className="text-primary">Explore below ↓</span>
       </div>
     </section>
   );
 }
-
-export function ImagePanel({
-  src,
-  alt,
-  className = "",
-  priority = false,
-  direction = "right",
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  priority?: boolean;
-  direction?: "left" | "right";
-}) {
-  return (
-    <ImageReveal
-      src={src}
-      alt={alt}
-      className={className}
-      priority={priority}
-      direction={direction}
-      imageClassName="group-hover:scale-105"
-    />
-  );
-}
-
 export function EnquiryBand({
-  title = "Have a specific requirement?",
-  text = "Tell us about the application, grade or supply volume and our team can help you identify the relevant range.",
+  title = "Let's find the right lubricant.",
+  text = "Tell us about your equipment, application and product requirements.",
 }: {
   title?: string;
   text?: string;
 }) {
   return (
-    <section className="bg-background py-16 md:py-20">
-      <ScrollReveal
-        className={`${shell} grid gap-8 md:grid-cols-[1fr_auto] md:items-end`}
-      >
+    <section className={shell + " py-12 md:py-20"}>
+      <div className="apex-glass-surface apex-glass-orange grid gap-8 rounded-3xl p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
         <div>
-          <p
-            data-reveal
-            className="text-label font-bold uppercase tracking-[0.2em] text-foreground"
-          >
-            Start a conversation
-          </p>
-
-          <h2
-            data-reveal
-            className="mt-5 max-w-3xl font-heading text-heading-h2-banner font-semibold tracking-[-0.055em] text-primary"
-          >
+          <Label>Business enquiries</Label>
+          <h2 className="mt-4 font-display text-[clamp(2rem,4vw,4rem)] font-bold leading-tight">
             {title}
           </h2>
-
-          <p
-            data-reveal
-            className="mt-5 max-w-xl text-description leading-7 text-foreground"
-          >
-            {text}
-          </p>
+          <p className="mt-3 text-secondary">{text}</p>
         </div>
-
-        <Link
-          data-reveal
-          href="/contact"
-          className="inline-flex w-fit justify-self-start min-h-10 items-center gap-4 border border-primary px-4 py-2 text-button font-bold uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-background md:min-h-12 md:gap-8 md:px-5 md:py-3 md:text-button-large"
-        >
-          Make an enquiry
-          <ArrowUpRight size={18} />
-        </Link>
-      </ScrollReveal>
+        <Action href="/contact">Enquire now</Action>
+      </div>
     </section>
   );
 }

@@ -103,8 +103,8 @@ function getInitialValues(selected?: string | null): ContactInquiryInput {
 ========================================= */
 
 const inputClass =
-  "w-full min-w-0 rounded-none border-0 border-b " +
-  "border-line bg-transparent px-0 py-3 " +
+  "apex-glass-input w-full min-w-0 rounded-xl border " +
+  "border-line px-4 py-3 " +
   "text-base sm:text-[15px] font-normal normal-case tracking-normal " +
   "text-foreground outline-none transition-colors " +
   "duration-200 placeholder:text-muted " +
@@ -121,13 +121,13 @@ const errorClass =
 
 const selectClass =
   "w-full min-w-0 cursor-pointer appearance-none " +
-  "rounded-md border border-line bg-[#222930] " +
+  "apex-glass-input rounded-xl border border-line " +
   "h-12 px-3 pr-9 text-base sm:text-[14px] font-medium " +
-  "normal-case tracking-normal text-white " +
+  "normal-case tracking-normal text-foreground " +
   "outline-none transition-colors duration-200 " +
   "focus:border-primary focus:ring-2 focus:ring-primary/20 " +
   "aria-invalid:border-red-500 disabled:cursor-not-allowed " +
-  "disabled:opacity-60 [color-scheme:dark]";
+  "disabled:opacity-60";
 
 /* =========================================
    PHONE VALIDATION
@@ -558,18 +558,14 @@ export function ContactForm({ selected }: ContactFormProps) {
     <>
       {/* TOAST NOTIFICATIONS */}
 
-      <Toaster position="top-right" richColors closeButton theme="dark" />
+      <Toaster position="top-right" richColors closeButton theme="system" />
 
       <form
         ref={formRef}
         onSubmit={submit}
         noValidate
         aria-busy={isSubmitting}
-        className="
-          w-full min-w-0 border border-line
-          bg-secondary p-4
-          sm:p-8 lg:p-10
-        "
+        className="apex-glass-surface apex-glass-panel w-full min-w-0 rounded-3xl p-5 sm:p-8 lg:p-10"
       >
         {/* HONEYPOT */}
 
@@ -695,7 +691,7 @@ export function ContactForm({ selected }: ContactFormProps) {
                     <option
                       key={country.code}
                       value={country.code}
-                      className="bg-[#222930] text-white"
+                      className="bg-background text-foreground"
                     >
                       {country.code === "other" ? "Other" : country.code}
                     </option>
@@ -828,10 +824,7 @@ export function ContactForm({ selected }: ContactFormProps) {
                 <option
                   key={category}
                   value={category}
-                  className="
-                    bg-[#222930] text-description
-                    font-normal text-white
-                  "
+                  className="bg-background text-foreground"
                 >
                   {category}
                 </option>
