@@ -105,11 +105,22 @@ export function Footer() {
         <div
           className={
             shell +
-            " mt-14 flex flex-wrap justify-between gap-3 border-t border-line py-6 font-mono text-[11px] text-muted"
+            " mt-14 flex flex-wrap justify-between gap-3 border-t border-line py-6 font-display text-[11px] text-muted"
           }
         >
           <span>© 2026 Apex Lube. All rights reserved.</span>
-          <span>Part of the Apex Group family</span>
+          <span>
+            Designed by{" "}
+            <a
+              href="https://www.outrightcreators.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[var(--apex-text-secondary)] underline decoration-[var(--apex-divider)] underline-offset-4 transition-colors duration-200 hover:text-[var(--apex-accent)]"
+            >
+              Outright Creators
+            </a>
+            .
+          </span>
         </div>
       </div>
     </footer>

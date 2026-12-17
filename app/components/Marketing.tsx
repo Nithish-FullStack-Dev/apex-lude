@@ -201,6 +201,7 @@ export function AboutPreview({ full = false }: { full?: boolean }) {
     </section>
   );
 }
+
 export function ProductPortfolio({ limit }: { limit?: number }) {
   const items = limit ? PRODUCT_CATEGORIES.slice(0, limit) : PRODUCT_CATEGORIES;
   return (
@@ -227,7 +228,7 @@ export function ProductPortfolio({ limit }: { limit?: number }) {
             key={p.id}
             className="apex-glass-surface apex-glass-panel apex-glass-interactive grid gap-5 rounded-3xl p-5 transition duration-300 hover:-translate-y-1 sm:grid-cols-[.8fr_1fr] sm:items-center"
           >
-            <ProductImage index={i} title={p.title} contain />
+            <ProductImage index={i} title={p.title} contain={false} />
             <div className="p-2">
               <p className="font-mono text-xs text-apex-accent-accessible dark:text-apex-accent">
                 {p.index} / LUBRICANT RANGE
@@ -270,6 +271,7 @@ export function ProductPortfolio({ limit }: { limit?: number }) {
     </section>
   );
 }
+
 export function ManufacturingPreview() {
   return (
     <section className={shell + " " + section}>
